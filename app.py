@@ -150,7 +150,10 @@ with st.sidebar:
 
 left, centre, right=st.columns([0.8, 1.7, 1], gap="large")
 with left:
-    render_system_monitor(live_monitoring)
+    st.markdown("### JARVIS / CONTROL")
+    st.caption("System readings stay hidden until needed.")
+    with st.expander("System monitor", expanded=False):
+        render_system_monitor(live_monitoring)
 with centre:
     avatar_mount=st.empty()
     with avatar_mount.container():
@@ -170,9 +173,9 @@ with centre:
 with right:
     with st.container(key="chat_window"):
         st.markdown("### Talk with JARVIS")
-        st.caption("JARVIS · Simplified interface v2 · 2026-11-06")
+        st.caption("JARVIS · Clean command centre · 2026-11-08")
         # Provider and diagnostics remain in the System panel, not the conversation.
-        conversation=st.container(height=230,border=False)
+        conversation=st.container(height=420,border=False)
         with conversation:
             if not st.session_state.chat:
                 st.info("Welcome to JARVIS. Ask a question below, or open Voice to speak.")
